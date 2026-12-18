@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CorePLM — Teamcenter Home Gateway</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-dark': '#003852',
+        'on-sidebar-dark': '#FFFFFF',
+        'tc-header': '#004B6B',
+        'tc-tile': '#003E59',
+        'tc-tile-hover': '#00557A',
+        'tc-green': '#00843D',
+        'accent-blue': '#00769E',
+        'status-working': '#00769E',
+        'status-working-container': '#E1F2F8',
+        'on-status-working-container': '#00435C',
+        'status-released': '#2E8540',
+        'status-released-container': '#E6F4EA',
+        'on-status-released-container': '#184E24',
+        'status-obsolete': '#667788',
+        'status-obsolete-container': '#EAECEF',
+        'on-status-obsolete-container': '#263238',
+        'status-lock': '#E6A23C',
+        'status-lock-container': '#FDF3E3',
+        'on-status-lock-container': '#6E470B',
+        'light-primary': '#005F87',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00769E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#00769E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E1F2F8',
+        'light-on-secondary-container': '#003B54',
+        'light-tertiary': '#00843D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0F2E8',
+        'light-on-tertiary-container': '#004720',
+        'light-error': '#D9363E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#7A161B',
+        'light-background': '#F0F2F4',
+        'light-on-background': '#1E2933',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4E8EC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#EDF0F3',
+        'light-surface-container-high': '#E4E8EC',
+        'light-surface-container-highest': '#D4D9DF',
+        'light-on-surface': '#1E2933',
+        'light-surface-variant': '#E6EBF0',
+        'light-on-surface-variant': '#526270',
+        'light-outline': '#667788',
+        'light-outline-variant': '#D4D9DF',
+        'light-inverse-surface': '#003852',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#66C2E8',
+        'dark-primary': '#66C2E8',
+        'dark-on-primary': '#002B3D',
+        'dark-primary-container': '#005F87',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#4FB3DB',
+        'dark-on-secondary': '#002636',
+        'dark-secondary-container': '#003852',
+        'dark-on-secondary-container': '#E1F2F8',
+        'dark-tertiary': '#4CC982',
+        'dark-on-tertiary': '#003317',
+        'dark-tertiary-container': '#005929',
+        'dark-on-tertiary-container': '#E0F2E8',
+        'dark-error': '#F58B90',
+        'dark-on-error': '#5E0F13',
+        'dark-error-container': '#8C1D22',
+        'dark-on-error-container': '#FDECEC',
+        'dark-background': '#002B3D',
+        'dark-on-background': '#E6EBF0',
+        'dark-surface': '#003852',
+        'dark-surface-dim': '#002B3D',
+        'dark-surface-bright': '#004B6B',
+        'dark-surface-container-lowest': '#002230',
+        'dark-surface-container-low': '#003852',
+        'dark-surface-container': '#004361',
+        'dark-surface-container-high': '#004E70',
+        'dark-surface-container-highest': '#005F87',
+        'dark-on-surface': '#E6EBF0',
+        'dark-surface-variant': '#004E70',
+        'dark-on-surface-variant': '#A8BDC9',
+        'dark-outline': '#7D95A6',
+        'dark-outline-variant': '#00557A',
+        'dark-inverse-surface': '#E6EBF0',
+        'dark-inverse-on-surface': '#1E2933',
+        'dark-inverse-primary': '#005F87',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '2px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 250, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-light-primary via-tc-header to-sidebar-dark text-on-sidebar-dark font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Teamcenter Active Workspace Top Header (48px) -->
+  <header class="h-12 bg-tc-header/95 border-b border-white/10 px-3 flex items-center justify-between gap-4 shrink-0 z-30">
+    <div class="flex items-center gap-3">
+      <a href="../tc-home/TcHome.html" class="flex items-center gap-2.5 group">
+        <span class="w-7 h-7 bg-tc-green text-on-sidebar-dark rounded-sm flex items-center justify-center font-headline text-body-sm font-bold tracking-tight border border-white/20">
+          <span data-design-text-token="label-lg">Tc</span>
+        </span>
+        <span class="text-headline-md font-normal tracking-tight text-on-sidebar-dark" data-design-text-token="headline-md">Teamcenter</span>
+      </a>
+      <span class="hidden sm:inline-block text-white/40 text-body-sm">/</span>
+      <span class="hidden sm:inline-block text-body-sm text-white/80" data-design-text-token="body-sm">CorePLM Gateway</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <select aria-label="Owner Filter" class="hidden md:block py-1 bg-tc-tile border border-white/15 rounded-sm px-2.5 text-body-sm text-on-sidebar-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
+        <option>Any Owner</option>
+        <option>Aarav Mehta</option>
+        <option>Priya Nair</option>
+        <option>Rohan Verma</option>
+      </select>
+      <select aria-label="Category Filter" class="hidden md:block py-1 bg-tc-tile border border-white/15 rounded-sm px-2.5 text-body-sm text-on-sidebar-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
+        <option>Any Category</option>
+        <option>Assembly</option>
+        <option>Component</option>
+        <option>Electrical</option>
+      </select>
+      <div class="relative w-64 sm:w-80">
+        <input id="gw-search" type="search" placeholder="Search" class="w-full h-8 bg-light-surface text-light-on-surface placeholder-light-on-surface-variant rounded-sm pl-3 pr-8 text-body-sm border-0 focus:ring-2 focus:ring-white/40">
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+      </div>
+      <span class="hidden lg:inline-block pl-2 text-title-md font-bold tracking-widest text-on-sidebar-dark uppercase" data-design-text-token="title-md">COREPLM</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 min-h-0">
+    <!-- Left Vertical Icon Rail (68px, Teamcenter AW style) -->
+    <aside class="w-[68px] shrink-0 bg-sidebar-dark/90 border-r border-white/10 flex flex-col justify-between py-2 select-none">
+      <nav class="flex flex-col gap-0.5 px-1">
+        <a href="../tc-home/TcHome.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm bg-tc-tile-hover border-l-2 border-white text-on-sidebar-dark transition-colors">
+          <span class="material-symbols-outlined text-[22px]">home</span>
+          <span class="text-label-sm leading-tight mt-1 font-medium" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../tc-item-catalog/TcItemCatalog.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[22px]">folder_open</span>
+          <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Catalog</span>
+        </a>
+        <a href="../teamcenter-bom/TeamcenterWorkspace.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[22px]">account_tree</span>
+          <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">BOM</span>
+        </a>
+        <a href="../teamcenter-bom-stacked/TeamcenterStackedWorkspace.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[22px]">view_agenda</span>
+          <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Split</span>
+        </a>
+        <a href="../tc-bom-compare/TcBomCompare.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[22px]">compare_arrows</span>
+          <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Compare</span>
+        </a>
+        <a href="../tc-item-detail/TcItemDetail.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[22px]">description</span>
+          <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Detail</span>
+        </a>
+        <a href="../tc-locks-audit/TcLocksAudit.html" class="relative flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[22px]">lock</span>
+          <span class="absolute top-1.5 right-2.5 px-1 min-w-4 h-4 rounded-full bg-light-secondary text-white text-[9px] font-bold flex items-center justify-center">2</span>
+          <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Locks</span>
+        </a>
+        <a href="../tc-item-create/TcItemCreate.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[22px]">add_box</span>
+          <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Create</span>
+        </a>
+        <a href="../tc-revision-create/TcRevisionCreate.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[22px]">content_copy</span>
+          <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Revise</span>
+        </a>
+      </nav>
+
+      <div class="flex flex-col items-center gap-1 px-1 pt-2 border-t border-white/10">
+        <button type="button" onclick="openNoticeModal()" class="w-full flex flex-col items-center justify-center py-1.5 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="text-label-sm leading-tight mt-0.5" data-design-text-token="label-sm">Alerts</span>
+        </button>
+        <div class="w-8 h-8 rounded-full bg-light-surface text-light-primary font-headline font-bold text-label-sm flex items-center justify-center mt-1" title="Aarav Mehta">AM</div>
+      </div>
+    </aside>
+
+    <!-- Main Teamcenter Tile Gateway -->
+    <main class="flex-1 p-6 lg:p-10 overflow-auto">
+      <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Metro Tile Cluster (7 cols) -->
+        <section class="lg:col-span-7 grid grid-cols-3 gap-2.5">
+          <!-- Wide 2x1 Inbox / Active Work Tile -->
+          <a href="../tc-locks-audit/TcLocksAudit.html" class="col-span-2 h-36 bg-tc-tile hover:bg-tc-tile-hover border border-white/10 p-3 flex flex-col justify-between transition-colors group">
+            <span class="text-label-sm font-semibold tracking-wider text-white/85 uppercase" data-design-text-token="label-sm">INBOX &amp; LOCKS</span>
+            <div class="flex items-end justify-center gap-3 my-auto">
+              <div class="text-center">
+                <div class="text-display-lg font-light font-mono tabular-nums text-white" data-design-text-token="display-lg">6</div>
+                <div class="text-label-sm text-white/75" data-design-text-token="label-sm">Working</div>
+              </div>
+              <span class="text-display-lg font-light text-white/50 pb-3">/</span>
+              <div class="text-center">
+                <div class="text-display-lg font-light font-mono tabular-nums text-white" data-design-text-token="display-lg">14</div>
+                <div class="text-label-sm text-white/75" data-design-text-token="label-sm">Total</div>
+              </div>
+              <span class="text-display-lg font-light text-white/50 pb-3">/</span>
+              <div class="text-center">
+                <div class="text-display-lg font-light font-mono tabular-nums text-white" data-design-text-token="display-lg">2</div>
+                <div class="text-label-sm text-white/75" data-design-text-token="label-sm">Checked Out</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-[20px] text-white/80">inbox</span>
+              <span class="text-label-sm text-white/60 group-hover:text-white/90">/api/v1</span>
+            </div>
+          </a>
+
+          <!-- Item Catalog Tile -->
+          <a href="../tc-item-catalog/TcItemCatalog.html" class="h-36 bg-tc-tile hover:bg-tc-tile-hover border border-white/10 p-3 flex flex-col justify-between transition-colors">
+            <span class="text-label-sm font-semibold tracking-wider text-white/85 uppercase" data-design-text-token="label-sm">CATALOG</span>
+            <span class="material-symbols-outlined text-[48px] text-white self-center">folder</span>
+            <span class="text-label-sm text-white/70" data-design-text-token="label-sm">6 Items</span>
+          </a>
+
+          <!-- BOM Workspace Tile -->
+          <a href="../teamcenter-bom/TeamcenterWorkspace.html" class="h-36 bg-tc-tile hover:bg-tc-tile-hover border border-white/10 p-3 flex flex-col justify-between transition-colors">
+            <span class="text-label-sm font-semibold tracking-wider text-white/85 uppercase" data-design-text-token="label-sm">BOM WORKSPACE</span>
+            <span class="material-symbols-outlined text-[48px] text-white self-center">account_tree</span>
+            <span class="text-label-sm font-mono text-white/75" data-design-text-token="mono-sm">ASM-4021</span>
+          </a>
+
+          <!-- BOM Compare Tile -->
+          <a href="../tc-bom-compare/TcBomCompare.html" class="h-36 bg-tc-tile hover:bg-tc-tile-hover border border-white/10 p-3 flex flex-col justify-between transition-colors">
+            <span class="text-label-sm font-semibold tracking-wider text-white/85 uppercase" data-design-text-token="label-sm">BOM COMPARE</span>
+            <span class="material-symbols-outlined text-[48px] text-white self-center">compare_arrows</span>
+            <span class="text-label-sm text-white/70" data-design-text-token="label-sm">Rev A vs B</span>
+          </a>
+
+          <!-- Create Item Tile -->
+          <a href="../tc-item-create/TcItemCreate.html" class="h-36 bg-tc-tile hover:bg-tc-tile-hover border border-white/10 p-3 flex flex-col justify-between transition-colors">
+            <span class="text-label-sm font-semibold tracking-wider text-white/85 uppercase" data-design-text-token="label-sm">CREATE ITEM</span>
+            <span class="material-symbols-outlined text-[48px] text-white self-center">add_box</span>
+            <span class="text-label-sm text-white/70" data-design-text-token="label-sm">POST /items</span>
+          </a>
+
+          <!-- Revise & Copy Tile -->
+          <a href="../tc-revision-create/TcRevisionCreate.html" class="h-36 bg-tc-tile hover:bg-tc-tile-hover border border-white/10 p-3 flex flex-col justify-between transition-colors">
+            <span class="text-label-sm font-semibold tracking-wider text-white/85 uppercase" data-design-text-token="label-sm">REVISE &amp; COPY</span>
+            <span class="material-symbols-outlined text-[48px] text-white self-center">schema</span>
+            <span class="text-label-sm text-white/70" data-design-text-token="label-sm">Clone BOM</span>
+          </a>
+
+          <!-- Split View Tile -->
+          <a href="../teamcenter-bom-stacked/TeamcenterStackedWorkspace.html" class="h-36 bg-tc-tile hover:bg-tc-tile-hover border border-white/10 p-3 flex flex-col justify-between transition-colors">
+            <span class="text-label-sm font-semibold tracking-wider text-white/85 uppercase" data-design-text-token="label-sm">SPLIT VIEW</span>
+            <span class="material-symbols-outlined text-[48px] text-white self-center">view_agenda</span>
+            <span class="text-label-sm text-white/70" data-design-text-token="label-sm">Top / Bottom</span>
+          </a>
+        </section>
+
+        <!-- Right Metro Tile Cluster (4 cols, aligned right) -->
+        <section class="lg:col-span-4 lg:col-start-9 grid grid-cols-2 gap-2.5">
+          <a href="../tc-item-detail/TcItemDetail.html" class="h-36 bg-tc-tile hover:bg-tc-tile-hover border border-white/10 p-3 flex flex-col justify-between transition-colors">
+            <span class="text-label-sm font-semibold tracking-wider text-white/85 uppercase" data-design-text-token="label-sm">FAVORITES</span>
+            <span class="material-symbols-outlined text-[48px] text-white self-center">star</span>
+            <span class="text-label-sm font-mono text-white/75" data-design-text-token="mono-sm">ASM-4021</span>
+          </a>
+
+          <a href="../tc-locks-audit/TcLocksAudit.html" class="h-36 bg-tc-tile hover:bg-tc-tile-hover border border-white/10 p-3 flex flex-col justify-between transition-colors">
+            <span class="text-label-sm font-semibold tracking-wider text-white/85 uppercase" data-design-text-token="label-sm">ASSIGNMENT LISTS</span>
+            <span class="material-symbols-outlined text-[48px] text-white self-center">assignment_ind</span>
+            <span class="text-label-sm text-white/70" data-design-text-token="label-sm">2 Active Locks</span>
+          </a>
+
+          <a href="../tc-item-detail/TcItemDetail.html" class="col-span-2 h-32 bg-tc-tile hover:bg-tc-tile-hover border border-white/10 p-3 flex flex-col justify-between transition-colors">
+            <span class="text-label-sm font-semibold tracking-wider text-white/85 uppercase" data-design-text-token="label-sm">RECENTLY VIEWED</span>
+            <div class="space-y-1 text-body-sm">
+              <div class="flex items-center justify-between text-white/90">
+                <span class="font-mono text-mono-sm">ASM-4021</span>
+                <span class="text-label-sm text-white/70">Planetary Gearbox · Rev B</span>
+              </div>
+              <div class="flex items-center justify-between text-white/90">
+                <span class="font-mono text-mono-sm">MTR-1108</span>
+                <span class="text-label-sm text-white/70">Brushless Stator 48V · Rev C</span>
+              </div>
+            </div>
+          </a>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Quick Notice Modal -->
+  <div id="notice-modal" hidden class="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+    <div class="bg-light-surface text-light-on-surface border border-light-outline-variant rounded-lg w-full max-w-md overflow-hidden">
+      <div class="bg-tc-header text-on-sidebar-dark px-4 py-2.5 flex items-center justify-between">
+        <span class="text-title-md font-semibold" data-design-text-token="title-md">Vault Alerts (2)</span>
+        <button type="button" onclick="closeNoticeModal()" class="text-white/80 hover:text-white"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div class="p-4 space-y-2.5 text-body-sm">
+        <div class="p-2.5 bg-status-lock-container text-on-status-lock-container rounded-sm border border-status-lock/30">
+          <div class="font-semibold">ASM-4021 (Rev B) Checked Out by You</div>
+          <div class="text-xs mt-0.5">Optimistic lock version v14 active. Check in to release lock.</div>
+        </div>
+        <div class="p-2.5 bg-status-working-container text-on-status-working-container rounded-sm border border-status-working/30">
+          <div class="font-semibold">HSG-204 (Rev A) Checked Out by Rohan Verma</div>
+          <div class="text-xs mt-0.5">Read-only until Rohan Verma checks in changes.</div>
+        </div>
+      </div>
+      <div class="px-4 py-2.5 bg-light-surface-container-low border-t border-light-outline-variant flex justify-end">
+        <button type="button" onclick="closeNoticeModal()" class="px-3 py-1.5 bg-light-primary text-light-on-primary text-label-sm rounded-sm" data-design-text-token="label-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openNoticeModal() { document.getElementById('notice-modal').hidden = false; }
+    function closeNoticeModal() { document.getElementById('notice-modal').hidden = true; }
+  </script>
+
+
+</body></html>

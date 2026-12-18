@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOM Compare &amp; Revision Copy — CorePLM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-dark': '#003852',
+        'on-sidebar-dark': '#FFFFFF',
+        'tc-header': '#004B6B',
+        'tc-tile': '#003E59',
+        'tc-tile-hover': '#00557A',
+        'tc-green': '#00843D',
+        'accent-blue': '#00769E',
+        'status-working': '#00769E',
+        'status-working-container': '#E1F2F8',
+        'on-status-working-container': '#00435C',
+        'status-released': '#2E8540',
+        'status-released-container': '#E6F4EA',
+        'on-status-released-container': '#184E24',
+        'status-obsolete': '#667788',
+        'status-obsolete-container': '#EAECEF',
+        'on-status-obsolete-container': '#263238',
+        'status-lock': '#E6A23C',
+        'status-lock-container': '#FDF3E3',
+        'on-status-lock-container': '#6E470B',
+        'light-primary': '#005F87',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00769E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#00769E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E1F2F8',
+        'light-on-secondary-container': '#003B54',
+        'light-tertiary': '#00843D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0F2E8',
+        'light-on-tertiary-container': '#004720',
+        'light-error': '#D9363E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#7A161B',
+        'light-background': '#F0F2F4',
+        'light-on-background': '#1E2933',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4E8EC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#EDF0F3',
+        'light-surface-container-high': '#E4E8EC',
+        'light-surface-container-highest': '#D4D9DF',
+        'light-on-surface': '#1E2933',
+        'light-surface-variant': '#E6EBF0',
+        'light-on-surface-variant': '#526270',
+        'light-outline': '#667788',
+        'light-outline-variant': '#D4D9DF',
+        'light-inverse-surface': '#003852',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#66C2E8',
+        'dark-primary': '#66C2E8',
+        'dark-on-primary': '#002B3D',
+        'dark-primary-container': '#005F87',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#4FB3DB',
+        'dark-on-secondary': '#002636',
+        'dark-secondary-container': '#003852',
+        'dark-on-secondary-container': '#E1F2F8',
+        'dark-tertiary': '#4CC982',
+        'dark-on-tertiary': '#003317',
+        'dark-tertiary-container': '#005929',
+        'dark-on-tertiary-container': '#E0F2E8',
+        'dark-error': '#F58B90',
+        'dark-on-error': '#5E0F13',
+        'dark-error-container': '#8C1D22',
+        'dark-on-error-container': '#FDECEC',
+        'dark-background': '#002B3D',
+        'dark-on-background': '#E6EBF0',
+        'dark-surface': '#003852',
+        'dark-surface-dim': '#002B3D',
+        'dark-surface-bright': '#004B6B',
+        'dark-surface-container-lowest': '#002230',
+        'dark-surface-container-low': '#003852',
+        'dark-surface-container': '#004361',
+        'dark-surface-container-high': '#004E70',
+        'dark-surface-container-highest': '#005F87',
+        'dark-on-surface': '#E6EBF0',
+        'dark-surface-variant': '#004E70',
+        'dark-on-surface-variant': '#A8BDC9',
+        'dark-outline': '#7D95A6',
+        'dark-outline-variant': '#00557A',
+        'dark-inverse-surface': '#E6EBF0',
+        'dark-inverse-on-surface': '#1E2933',
+        'dark-inverse-primary': '#005F87',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '2px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Teamcenter Active Workspace Top Header (48px) -->
+    <header class="h-12 shrink-0 bg-tc-header text-on-sidebar-dark px-3 flex items-center justify-between gap-4 border-b border-white/10">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../tc-home/TcHome.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-7 h-7 bg-tc-green text-on-sidebar-dark rounded-sm flex items-center justify-center font-headline text-body-sm font-bold tracking-tight border border-white/20">
+            <span data-design-text-token="label-lg">Tc</span>
+          </span>
+          <span class="text-headline-md font-normal tracking-tight text-on-sidebar-dark" data-design-text-token="headline-md">Teamcenter</span>
+        </a>
+        <span class="text-white/40 text-body-sm">/</span>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1 text-body-sm text-white/80 truncate">
+          <span>Engineering</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+          <span class="text-on-sidebar-dark font-medium" data-design-text-token="label-lg">BOM Compare</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="relative flex items-center w-64">
+          <input id="cmp-search" type="search" aria-label="Filter diff lines" placeholder="Filter part ID or name..." class="w-full h-8 pl-3 pr-8 rounded-sm bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-sm border-0 focus:outline-none focus:ring-2 focus:ring-white/40">
+          <span class="absolute right-2 text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px]">search</span>
+          </span>
+        </div>
+        <span class="hidden lg:inline-block pl-2 text-title-md font-bold tracking-widest text-on-sidebar-dark uppercase" data-design-text-token="title-md">COREPLM</span>
+      </div>
+    </header>
+
+    <!-- Main Enterprise Shell -->
+    <div class="flex-1 flex min-h-0">
+      <!-- Left Vertical Icon Rail (68px, Teamcenter AW style) -->
+      <aside id="left-nav-rail" aria-label="Workspace navigation" class="w-[68px] shrink-0 bg-sidebar-dark text-on-sidebar-dark border-r border-white/10 flex flex-col justify-between py-2 select-none">
+        <nav class="flex flex-col gap-0.5 px-1">
+          <a href="../tc-home/TcHome.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Home</span>
+          </a>
+          <a href="../tc-item-catalog/TcItemCatalog.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">folder_open</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Catalog</span>
+          </a>
+          <a href="../teamcenter-bom/TeamcenterWorkspace.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_tree</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">BOM</span>
+          </a>
+          <a href="../teamcenter-bom-stacked/TeamcenterStackedWorkspace.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">view_agenda</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Split</span>
+          </a>
+          <a href="../tc-bom-compare/TcBomCompare.html" aria-current="page" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm bg-tc-tile-hover border-l-2 border-white text-on-sidebar-dark transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">compare_arrows</span>
+            <span class="text-label-sm leading-tight mt-1 font-medium" data-design-text-token="label-sm">Compare</span>
+          </a>
+          <a href="../tc-item-detail/TcItemDetail.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Detail</span>
+          </a>
+          <a href="../tc-locks-audit/TcLocksAudit.html" class="relative flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">lock</span>
+            <span class="absolute top-1.5 right-2.5 px-1 min-w-4 h-4 rounded-full bg-light-secondary text-white text-[9px] font-bold flex items-center justify-center">2</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Locks</span>
+          </a>
+          <a href="../tc-item-create/TcItemCreate.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_box</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Create</span>
+          </a>
+          <a href="../tc-revision-create/TcRevisionCreate.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">content_copy</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Revise</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col items-center gap-1 px-1 pt-2 border-t border-white/10">
+          <a href="../tc-locks-audit/TcLocksAudit.html" class="w-full flex flex-col items-center justify-center py-1.5 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="text-label-sm leading-tight mt-0.5" data-design-text-token="label-sm">Alerts</span>
+          </a>
+          <div class="w-8 h-8 rounded-full bg-light-surface text-light-primary font-headline font-bold text-label-sm flex items-center justify-center mt-1" title="Aarav Mehta">AM</div>
+        </div>
+      </aside>
+
+      <!-- Main Comparison Workspace -->
+      <main class="flex-1 min-w-0 bg-light-surface flex flex-col">
+        <!-- Page Title & Actions -->
+        <div class="px-gutter-lg py-gutter-sm border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">ASM-4021 — BOM Compare</h1>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container px-gutter-sm py-0.5 rounded-sm border border-light-outline-variant">Rev A (Released) vs Rev B (Working)</span>
+          </div>
+          <button id="btn-copy-rev" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-sm">Copy BOM to New Rev C</span>
+          </button>
+        </div>
+
+        <!-- Filter & Diff Summary Bar -->
+        <div class="px-gutter-lg py-gutter-xs bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <label class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface">
+              <span>Show:</span>
+              <select id="cmp-filter" class="px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface font-body text-body-sm focus:border-light-primary focus:outline-none focus-visible:ring-1 focus-visible:ring-light-primary">
+                <option value="all">All Lines (6)</option>
+                <option value="diff">Differences Only (3)</option>
+              </select>
+            </label>
+            <span class="px-gutter-sm py-0.5 rounded-sm bg-status-released-container text-on-status-released-container font-label text-label-sm">+1 Added</span>
+            <span class="px-gutter-sm py-0.5 rounded-sm bg-status-lock-container text-on-status-lock-container font-label text-label-sm">~1 Qty Changed</span>
+            <span class="px-gutter-sm py-0.5 rounded-sm bg-status-obsolete-container text-on-status-obsolete-container font-label text-label-sm">-1 Removed</span>
+          </div>
+        </div>
+
+        <!-- Enterprise Comparison Data Grid -->
+        <div class="flex-1 overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="w-28 px-gutter-md py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Diff</th>
+                <th scope="col" class="w-20 px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Find</th>
+                <th scope="col" class="px-gutter-md py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Part Number &amp; Name</th>
+                <th scope="col" class="w-24 px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Type</th>
+                <th scope="col" class="w-24 px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant text-right border-r border-light-outline-variant">Rev A Qty</th>
+                <th scope="col" class="w-24 px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant text-right border-r border-light-outline-variant">Rev B Qty</th>
+                <th scope="col" class="w-28 px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant">Target Status</th>
+              </tr>
+            </thead>
+            <tbody id="cmp-tbody" class="divide-y divide-light-outline-variant">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Copy BOM Confirmation Modal -->
+  <dialog id="cmp-modal" class="w-full max-w-md rounded-md border border-light-outline-variant bg-light-surface p-0 shadow-lg backdrop:bg-sidebar-dark/40">
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-sm bg-sidebar-dark text-on-sidebar-dark">
+      <h2 class="font-headline text-title-md" data-design-text-token="title-md">BOM Copied to Rev C</h2>
+      <button id="cmp-m-close" type="button" aria-label="Close" class="w-7 h-7 rounded-sm flex items-center justify-center hover:bg-dark-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+        Cloned 5 active BOM lines from <strong class="font-mono">ASM-4021 Rev B</strong> into <strong class="font-mono">Rev C (Working)</strong> with optimistic lock <strong class="font-mono">v1</strong>.
+      </p>
+      <footer class="flex justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button id="cmp-m-ok" type="button" class="px-gutter-md py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Done</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script>
+    const diffRows = [
+      { diff: 'Unchanged', find: '0010', partId: 'MTR-1108', name: 'Brushless Stator Core 48V', type: 'Electrical', qtyA: '1.00', qtyB: '1.00', status: 'Released' },
+      { diff: 'Unchanged', find: '0020', partId: 'HSG-204', name: 'CNC Aluminum Housing', type: 'Component', qtyA: '1.00', qtyB: '1.00', status: 'Working' },
+      { diff: 'Changed', find: '0032', partId: 'BRG-088', name: 'Angular Contact Bearing Set', type: 'Component', qtyA: '1.00', qtyB: '2.00', status: 'Released' },
+      { diff: 'Added', find: '0030', partId: 'GR-501', name: 'Sun & Planet Gear Set', type: 'Assembly', qtyA: '—', qtyB: '1.00', status: 'Working' },
+      { diff: 'Removed', find: '0035', partId: 'SNS-012', name: 'Legacy Hall-Effect Encoder', type: 'Electrical', qtyA: '1.00', qtyB: '—', status: 'Obsolete' },
+      { diff: 'Unchanged', find: '0040', partId: 'FST-902', name: 'M5 Socket Head Cap Screw', type: 'Component', qtyA: '8.00', qtyB: '8.00', status: 'Released' }
+    ];
+
+    function diffBadge(diff) {
+      if (diff === 'Added') return `<span class="px-gutter-xs py-0.5 rounded-sm bg-status-released-container text-on-status-released-container font-label text-label-sm">Added</span>`;
+      if (diff === 'Changed') return `<span class="px-gutter-xs py-0.5 rounded-sm bg-status-lock-container text-on-status-lock-container font-label text-label-sm">Qty Changed</span>`;
+      if (diff === 'Removed') return `<span class="px-gutter-xs py-0.5 rounded-sm bg-status-obsolete-container text-on-status-obsolete-container font-label text-label-sm">Removed</span>`;
+      return `<span class="font-label text-label-sm text-light-on-surface-variant">Unchanged</span>`;
+    }
+
+    function statusBadge(s) {
+      if (s === 'Working') return `<span class="px-gutter-xs py-0.5 rounded-sm bg-status-working-container text-on-status-working-container font-label text-label-sm">Working</span>`;
+      if (s === 'Released') return `<span class="px-gutter-xs py-0.5 rounded-sm bg-status-released-container text-on-status-released-container font-label text-label-sm">Released</span>`;
+      return `<span class="px-gutter-xs py-0.5 rounded-sm bg-status-obsolete-container text-on-status-obsolete-container font-label text-label-sm">Obsolete</span>`;
+    }
+
+    function renderCompare() {
+      const mode = document.getElementById('cmp-filter').value;
+      const q = document.getElementById('cmp-search').value.trim().toLowerCase();
+      const rows = diffRows.filter(r => (mode !== 'diff' || r.diff !== 'Unchanged') && (!q || r.partId.toLowerCase().includes(q) || r.name.toLowerCase().includes(q)));
+      document.getElementById('cmp-tbody').innerHTML = rows.map(r => `
+        <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <td class="px-gutter-md py-1.5 border-r border-light-outline-variant">${diffBadge(r.diff)}</td>
+          <td class="px-gutter-sm py-1.5 font-mono text-mono-sm text-light-on-surface-variant border-r border-light-outline-variant">${r.find}</td>
+          <td class="px-gutter-md py-1.5 border-r border-light-outline-variant">
+            <span class="font-mono text-mono-sm text-light-primary">${r.partId}</span>
+            <span class="font-body text-body-sm text-light-on-surface ml-gutter-xs">${r.name}</span>
+          </td>
+          <td class="px-gutter-sm py-1.5 font-body text-body-sm text-light-on-surface-variant border-r border-light-outline-variant">${r.type}</td>
+          <td class="px-gutter-sm py-1.5 font-mono text-mono-sm text-right text-light-on-surface border-r border-light-outline-variant tabular-nums">${r.qtyA}</td>
+          <td class="px-gutter-sm py-1.5 font-mono text-mono-sm text-right text-light-on-surface border-r border-light-outline-variant tabular-nums">${r.qtyB}</td>
+          <td class="px-gutter-sm py-1.5">${statusBadge(r.status)}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('cmp-filter').addEventListener('change', renderCompare);
+    document.getElementById('cmp-search').addEventListener('input', renderCompare);
+    document.getElementById('nav-collapse-btn')?.addEventListener('click', () => {
+      const rail = document.getElementById('left-nav-rail');
+      const collapsed = rail.classList.toggle('w-14');
+      rail.classList.toggle('w-52', !collapsed);
+      rail.querySelectorAll('.nav-label, .nav-group-hdr').forEach(el => { el.hidden = collapsed; });
+    });
+
+    const cmpModal = document.getElementById('cmp-modal');
+    document.getElementById('btn-copy-rev').addEventListener('click', () => cmpModal.showModal());
+    document.getElementById('cmp-m-close').addEventListener('click', () => cmpModal.close());
+    document.getElementById('cmp-m-ok').addEventListener('click', () => cmpModal.close());
+
+    renderCompare();
+  </script>
+
+
+</body></html>

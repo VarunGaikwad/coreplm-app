@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Detail &amp; Revision History — CorePLM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-dark': '#003852',
+        'on-sidebar-dark': '#FFFFFF',
+        'tc-header': '#004B6B',
+        'tc-tile': '#003E59',
+        'tc-tile-hover': '#00557A',
+        'tc-green': '#00843D',
+        'accent-blue': '#00769E',
+        'status-working': '#00769E',
+        'status-working-container': '#E1F2F8',
+        'on-status-working-container': '#00435C',
+        'status-released': '#2E8540',
+        'status-released-container': '#E6F4EA',
+        'on-status-released-container': '#184E24',
+        'status-obsolete': '#667788',
+        'status-obsolete-container': '#EAECEF',
+        'on-status-obsolete-container': '#263238',
+        'status-lock': '#E6A23C',
+        'status-lock-container': '#FDF3E3',
+        'on-status-lock-container': '#6E470B',
+        'light-primary': '#005F87',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00769E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#00769E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E1F2F8',
+        'light-on-secondary-container': '#003B54',
+        'light-tertiary': '#00843D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0F2E8',
+        'light-on-tertiary-container': '#004720',
+        'light-error': '#D9363E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#7A161B',
+        'light-background': '#F0F2F4',
+        'light-on-background': '#1E2933',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4E8EC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#EDF0F3',
+        'light-surface-container-high': '#E4E8EC',
+        'light-surface-container-highest': '#D4D9DF',
+        'light-on-surface': '#1E2933',
+        'light-surface-variant': '#E6EBF0',
+        'light-on-surface-variant': '#526270',
+        'light-outline': '#667788',
+        'light-outline-variant': '#D4D9DF',
+        'light-inverse-surface': '#003852',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#66C2E8',
+        'dark-primary': '#66C2E8',
+        'dark-on-primary': '#002B3D',
+        'dark-primary-container': '#005F87',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#4FB3DB',
+        'dark-on-secondary': '#002636',
+        'dark-secondary-container': '#003852',
+        'dark-on-secondary-container': '#E1F2F8',
+        'dark-tertiary': '#4CC982',
+        'dark-on-tertiary': '#003317',
+        'dark-tertiary-container': '#005929',
+        'dark-on-tertiary-container': '#E0F2E8',
+        'dark-error': '#F58B90',
+        'dark-on-error': '#5E0F13',
+        'dark-error-container': '#8C1D22',
+        'dark-on-error-container': '#FDECEC',
+        'dark-background': '#002B3D',
+        'dark-on-background': '#E6EBF0',
+        'dark-surface': '#003852',
+        'dark-surface-dim': '#002B3D',
+        'dark-surface-bright': '#004B6B',
+        'dark-surface-container-lowest': '#002230',
+        'dark-surface-container-low': '#003852',
+        'dark-surface-container': '#004361',
+        'dark-surface-container-high': '#004E70',
+        'dark-surface-container-highest': '#005F87',
+        'dark-on-surface': '#E6EBF0',
+        'dark-surface-variant': '#004E70',
+        'dark-on-surface-variant': '#A8BDC9',
+        'dark-outline': '#7D95A6',
+        'dark-outline-variant': '#00557A',
+        'dark-inverse-surface': '#E6EBF0',
+        'dark-inverse-on-surface': '#1E2933',
+        'dark-inverse-primary': '#005F87',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '2px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Teamcenter Active Workspace Top Header (48px) -->
+    <header class="h-12 shrink-0 bg-tc-header text-on-sidebar-dark px-3 flex items-center justify-between gap-4 border-b border-white/10">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../tc-home/TcHome.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-7 h-7 bg-tc-green text-on-sidebar-dark rounded-sm flex items-center justify-center font-headline text-body-sm font-bold tracking-tight border border-white/20">
+            <span data-design-text-token="label-lg">Tc</span>
+          </span>
+          <span class="text-headline-md font-normal tracking-tight text-on-sidebar-dark" data-design-text-token="headline-md">Teamcenter</span>
+        </a>
+        <span class="text-white/40 text-body-sm">/</span>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1 text-body-sm text-white/80 truncate">
+          <span>Lifecycle &amp; Objects</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+          <span id="bc-id" class="text-on-sidebar-dark font-mono text-mono-sm">ASM-4021</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <label class="flex items-center gap-1.5">
+          <span class="font-label text-label-sm text-white/80" data-design-text-token="label-sm">Object:</span>
+          <select id="item-switcher" aria-label="Select Item" class="py-1 px-2.5 rounded-sm bg-tc-tile border border-white/15 text-on-sidebar-dark font-mono text-mono-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
+            <option value="ASM-4021">ASM-4021</option>
+            <option value="MTR-1108">MTR-1108</option>
+            <option value="HSG-204">HSG-204</option>
+          </select>
+        </label>
+        <span class="hidden lg:inline-block pl-2 text-title-md font-bold tracking-widest text-on-sidebar-dark uppercase" data-design-text-token="title-md">COREPLM</span>
+      </div>
+    </header>
+
+    <!-- Main Enterprise Shell -->
+    <div class="flex-1 flex min-h-0">
+      <!-- Left Vertical Icon Rail (68px, Teamcenter AW style) -->
+      <aside id="left-nav-rail" aria-label="Workspace navigation" class="w-[68px] shrink-0 bg-sidebar-dark text-on-sidebar-dark border-r border-white/10 flex flex-col justify-between py-2 select-none">
+        <nav class="flex flex-col gap-0.5 px-1">
+          <a href="../tc-home/TcHome.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Home</span>
+          </a>
+          <a href="../tc-item-catalog/TcItemCatalog.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">folder_open</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Catalog</span>
+          </a>
+          <a href="../teamcenter-bom/TeamcenterWorkspace.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_tree</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">BOM</span>
+          </a>
+          <a href="../teamcenter-bom-stacked/TeamcenterStackedWorkspace.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">view_agenda</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Split</span>
+          </a>
+          <a href="../tc-bom-compare/TcBomCompare.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">compare_arrows</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Compare</span>
+          </a>
+          <a href="../tc-item-detail/TcItemDetail.html" aria-current="page" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm bg-tc-tile-hover border-l-2 border-white text-on-sidebar-dark transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span>
+            <span class="text-label-sm leading-tight mt-1 font-medium" data-design-text-token="label-sm">Detail</span>
+          </a>
+          <a href="../tc-locks-audit/TcLocksAudit.html" class="relative flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">lock</span>
+            <span class="absolute top-1.5 right-2.5 px-1 min-w-4 h-4 rounded-full bg-light-secondary text-white text-[9px] font-bold flex items-center justify-center">2</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Locks</span>
+          </a>
+          <a href="../tc-item-create/TcItemCreate.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_box</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Create</span>
+          </a>
+          <a href="../tc-revision-create/TcRevisionCreate.html" class="flex flex-col items-center justify-center py-2 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">content_copy</span>
+            <span class="text-label-sm leading-tight mt-1" data-design-text-token="label-sm">Revise</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col items-center gap-1 px-1 pt-2 border-t border-white/10">
+          <a href="../tc-locks-audit/TcLocksAudit.html" class="w-full flex flex-col items-center justify-center py-1.5 px-1 rounded-sm text-white/80 hover:bg-tc-tile-hover hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="text-label-sm leading-tight mt-0.5" data-design-text-token="label-sm">Alerts</span>
+          </a>
+          <div class="w-8 h-8 rounded-full bg-light-surface text-light-primary font-headline font-bold text-label-sm flex items-center justify-center mt-1" title="Aarav Mehta">AM</div>
+        </div>
+      </aside>
+
+      <!-- Main Item Detail Content -->
+      <main aria-label="Item Detail and Revisions" class="flex-1 min-w-0 bg-light-surface flex flex-col">
+        <!-- Object Header Bar -->
+        <div class="px-gutter-lg py-gutter-sm border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="det-id" class="font-mono text-mono-md text-light-primary bg-light-surface-container px-gutter-sm py-0.5 rounded-sm border border-light-outline-variant">ASM-4021</span>
+            <h1 id="det-name" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Planetary Gearbox Assembly</h1>
+            <span id="det-status-badge" class="px-gutter-xs py-0.5 rounded-sm bg-status-working-container text-on-status-working-container font-label text-label-sm">Working</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../tc-revision-create/TcRevisionCreate.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-sm">New Revision &amp; Copy BOM</span>
+            </a>
+            <a href="../teamcenter-bom/TeamcenterWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-sm">Open BOM Structure</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Structured Object Tabs -->
+        <div class="px-gutter-lg pt-gutter-xs border-b border-light-outline-variant flex items-center gap-gutter-lg bg-light-surface-container-low">
+          <button type="button" data-dtab="overview" class="det-tab pb-2 border-b-2 border-light-primary text-light-primary font-label text-label-lg">Overview</button>
+          <button type="button" data-dtab="revisions" class="det-tab pb-2 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">Revisions</button>
+          <button type="button" data-dtab="whereused" class="det-tab pb-2 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">Where Used</button>
+          <button type="button" data-dtab="history" class="det-tab pb-2 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">History</button>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+          <!-- Overview Panel -->
+          <div id="dpanel-overview" class="flex flex-col gap-gutter-lg">
+            <section class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant grid grid-cols-2 md:grid-cols-4 gap-gutter-md text-body-sm">
+              <div class="flex flex-col"><dt class="text-label-sm text-light-on-surface-variant">Object Type</dt><dd id="det-type" class="font-label text-label-sm text-light-on-surface">Assembly</dd></div>
+              <div class="flex flex-col"><dt class="text-label-sm text-light-on-surface-variant">Latest Revision</dt><dd id="det-latest-rev" class="font-mono text-mono-sm text-light-on-surface">Rev B</dd></div>
+              <div class="flex flex-col"><dt class="text-label-sm text-light-on-surface-variant">Owner</dt><dd id="det-owner" class="text-light-on-surface">Aarav Mehta</dd></div>
+              <div class="flex flex-col"><dt class="text-label-sm text-light-on-surface-variant">UOM / Sourcing</dt><dd id="det-uom-src" class="font-mono text-mono-sm text-light-on-surface">EA · Make</dd></div>
+              <div class="flex flex-col"><dt class="text-label-sm text-light-on-surface-variant">Last Modified</dt><dd id="det-modified" class="font-mono text-mono-sm text-light-on-surface">2026-12-16</dd></div>
+              <div class="flex flex-col"><dt class="text-label-sm text-light-on-surface-variant">Creation Date</dt><dd id="det-created" class="font-mono text-mono-sm text-light-on-surface">2026-09-12</dd></div>
+              <div class="col-span-2 flex flex-col"><dt class="text-label-sm text-light-on-surface-variant">Description</dt><dd id="det-desc" class="text-light-on-surface-variant">4:1 reduction planetary actuator stage with integrated 48V brushless stator and sealed output shaft.</dd></div>
+            </section>
+          </div>
+
+          <!-- Revisions Panel -->
+          <div id="dpanel-revisions" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-1">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Revision History</h2>
+              <span id="rev-count-label" class="font-mono text-mono-sm text-light-on-surface-variant">2 Revisions</span>
+            </div>
+            <div class="border border-light-outline-variant rounded-sm overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Revision</th>
+                    <th class="px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Lifecycle</th>
+                    <th class="px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Lock / Checkout</th>
+                    <th class="px-gutter-md py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Engineering Notes</th>
+                    <th class="px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="rev-tbody" class="divide-y divide-light-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Where Used Panel -->
+          <div id="dpanel-whereused" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-1">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Where Used — Parent Assemblies</h2>
+              <span id="wu-count-label" class="font-mono text-mono-sm text-light-on-surface-variant">2 Parents</span>
+            </div>
+            <div class="border border-light-outline-variant rounded-sm overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Parent Assembly</th>
+                    <th class="px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Rev</th>
+                    <th class="px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Status</th>
+                    <th class="px-gutter-sm py-1.5 font-label text-label-sm text-light-on-surface-variant text-right">Qty Used</th>
+                  </tr>
+                </thead>
+                <tbody id="wu-tbody" class="divide-y divide-light-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- History Panel -->
+          <div id="dpanel-history" hidden class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Audit &amp; Workflow History</h2>
+            <div class="border border-light-outline-variant rounded-sm divide-y divide-light-outline-variant text-body-sm">
+              <div class="px-gutter-md py-2 flex justify-between"><span>BOM Checked Out (v14) by Aarav Mehta</span><span class="font-mono text-mono-sm text-light-on-surface-variant">2026-12-16 14:22</span></div>
+              <div class="px-gutter-md py-2 flex justify-between"><span>Rev B created by cloning Rev A (5 lines)</span><span class="font-mono text-mono-sm text-light-on-surface-variant">2026-11-04 09:15</span></div>
+              <div class="px-gutter-md py-2 flex justify-between"><span>Rev A Released by Priya Nair</span><span class="font-mono text-mono-sm text-light-on-surface-variant">2026-10-01 16:40</span></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const itemStore = {
+      'ASM-4021': {
+        name: 'Planetary Gearbox Assembly', type: 'Assembly', status: 'Working', latestRev: 'Rev B', uomSrc: 'EA · Make', owner: 'Aarav Mehta', modified: '2026-12-16', created: '2026-09-12',
+        desc: '4:1 reduction planetary actuator stage with integrated 48V brushless stator and sealed output shaft.',
+        revisions: [
+          { rev: 'Rev B', status: 'Working', lock: 'v14 · Checked Out (You)', notes: 'Replaced Hall encoder with 14-bit magnetic encoder.', canRelease: true },
+          { rev: 'Rev A', status: 'Released', lock: 'v8 · Immutable', notes: 'Initial production release baseline.', canRelease: false }
+        ],
+        whereUsed: [
+          { level: 0, partId: 'DRV-9000', name: 'Electric Drivetrain Module', rev: 'Rev A', status: 'Released', qty: '1.00' },
+          { level: 1, partId: 'VEH-100', name: 'Autonomous Rover Chassis', rev: 'Rev B', status: 'Working', qty: '4.00' }
+        ]
+      },
+      'MTR-1108': {
+        name: 'Brushless Stator Core 48V', type: 'Electrical', status: 'Released', latestRev: 'Rev C', uomSrc: 'EA · Buy', owner: 'Priya Nair', modified: '2026-12-10', created: '2026-07-03',
+        desc: 'High-slot-fill copper winding stator assembly rated for continuous 18 Nm torque.',
+        revisions: [
+          { rev: 'Rev C', status: 'Released', lock: 'v9 · Immutable', notes: 'Upgraded Class-H varnish insulation.', canRelease: false },
+          { rev: 'Rev B', status: 'Released', lock: 'v5 · Immutable', notes: 'Reduced core lamination thickness.', canRelease: false }
+        ],
+        whereUsed: [
+          { level: 0, partId: 'ASM-4021', name: 'Planetary Gearbox Assembly', rev: 'Rev B', status: 'Working', qty: '1.00' },
+          { level: 1, partId: 'DRV-9000', name: 'Electric Drivetrain Module', rev: 'Rev A', status: 'Released', qty: '1.00' }
+        ]
+      },
+      'HSG-204': {
+        name: 'CNC Aluminum Housing', type: 'Component', status: 'Working', latestRev: 'Rev A', uomSrc: 'EA · Make', owner: 'Rohan Verma', modified: '2026-12-15', created: '2026-10-19',
+        desc: '6061-T6 billet aluminum housing with anodized thermal dissipation fins.',
+        revisions: [
+          { rev: 'Rev A', status: 'Working', lock: 'v6 · Locked (R. Verma)', notes: 'Added 2mm fin clearance for gearbox mounting.', canRelease: true }
+        ],
+        whereUsed: [
+          { level: 0, partId: 'ASM-4021', name: 'Planetary Gearbox Assembly', rev: 'Rev B', status: 'Working', qty: '1.00' }
+        ]
+      }
+    };
+
+    function statusPill(status) {
+      if (status === 'Working') return `<span class="px-gutter-xs py-0.5 rounded-sm bg-status-working-container text-on-status-working-container font-label text-label-sm">Working</span>`;
+      if (status === 'Released') return `<span class="px-gutter-xs py-0.5 rounded-sm bg-status-released-container text-on-status-released-container font-label text-label-sm">Released</span>`;
+      return `<span class="px-gutter-xs py-0.5 rounded-sm bg-status-obsolete-container text-on-status-obsolete-container font-label text-label-sm">Obsolete</span>`;
+    }
+
+    function renderItem(id) {
+      const data = itemStore[id];
+      if (!data) return;
+      document.getElementById('bc-id').textContent = id;
+      document.getElementById('det-id').textContent = id;
+      document.getElementById('det-type').textContent = data.type;
+      document.getElementById('det-name').textContent = data.name;
+      document.getElementById('det-desc').textContent = data.desc;
+      document.getElementById('det-latest-rev').textContent = data.latestRev;
+      document.getElementById('det-uom-src').textContent = data.uomSrc;
+      document.getElementById('det-owner').textContent = data.owner;
+      document.getElementById('det-modified').textContent = data.modified;
+      document.getElementById('det-created').textContent = data.created;
+      document.getElementById('det-status-badge').outerHTML = statusPill(data.status).replace('<span ', '<span id="det-status-badge" ');
+
+      document.getElementById('rev-count-label').textContent = `${data.revisions.length} Revision${data.revisions.length > 1 ? 's' : ''}`;
+      document.getElementById('rev-tbody').innerHTML = data.revisions.map((r, idx) => `
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-1.5 font-mono text-mono-sm text-light-primary border-r border-light-outline-variant">${r.rev}</td>
+          <td class="px-gutter-sm py-1.5 border-r border-light-outline-variant">${statusPill(r.status)}</td>
+          <td class="px-gutter-sm py-1.5 font-mono text-mono-sm text-light-on-surface-variant border-r border-light-outline-variant">${r.lock}</td>
+          <td class="px-gutter-md py-1.5 font-body text-body-sm text-light-on-surface border-r border-light-outline-variant">${r.notes}</td>
+          <td class="px-gutter-sm py-1.5 text-right">
+            <div class="inline-flex items-center gap-gutter-xs">
+              <a href="../teamcenter-bom/TeamcenterWorkspace.html" class="px-gutter-sm py-0.5 rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-primary hover:bg-light-surface-container">BOM</a>
+              ${r.canRelease ? `<button type="button" data-rel="${idx}" class="px-gutter-sm py-0.5 rounded-sm bg-status-released-container text-on-status-released-container font-label text-label-sm hover:opacity-90">Release</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('[data-rel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const r = data.revisions[Number(btn.dataset.rel)];
+          if (r) {
+            r.status = 'Released';
+            r.lock = r.lock.split('·')[0].trim() + ' · Immutable';
+            r.canRelease = false;
+            data.status = 'Released';
+            renderItem(id);
+          }
+        });
+      });
+
+      document.getElementById('wu-count-label').textContent = `${data.whereUsed.length} Parent${data.whereUsed.length > 1 ? 's' : ''}`;
+      document.getElementById('wu-tbody').innerHTML = data.whereUsed.map(w => `
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-1.5 border-r border-light-outline-variant">
+            <div class="flex items-center gap-gutter-xs ${w.level > 0 ? 'pl-6' : ''}">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">${w.level > 0 ? 'subdirectory_arrow_right' : 'deployed_code'}</span>
+              <span class="font-mono text-mono-sm text-light-primary">${w.partId}</span>
+              <span class="font-body text-body-sm text-light-on-surface">${w.name}</span>
+            </div>
+          </td>
+          <td class="px-gutter-sm py-1.5 font-mono text-mono-sm text-light-on-surface border-r border-light-outline-variant">${w.rev}</td>
+          <td class="px-gutter-sm py-1.5 border-r border-light-outline-variant">${statusPill(w.status)}</td>
+          <td class="px-gutter-sm py-1.5 font-mono text-mono-sm text-right tabular-nums">${w.qty}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('.det-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.det-tab').forEach(t => {
+          t.className = t.dataset.dtab === tab.dataset.dtab
+            ? 'det-tab pb-2 border-b-2 border-light-primary text-light-primary font-label text-label-lg'
+            : 'det-tab pb-2 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg';
+        });
+        const target = tab.dataset.dtab;
+        if (target === 'overview') {
+          document.getElementById('dpanel-overview').hidden = false;
+          document.getElementById('dpanel-revisions').hidden = false;
+          document.getElementById('dpanel-whereused').hidden = false;
+          document.getElementById('dpanel-history').hidden = true;
+        } else {
+          ['overview', 'revisions', 'whereused', 'history'].forEach(k => {
+            document.getElementById(`dpanel-${k}`).hidden = (k !== target);
+          });
+        }
+      });
+    });
+
+    document.getElementById('nav-collapse-btn')?.addEventListener('click', () => {
+      const rail = document.getElementById('left-nav-rail');
+      const collapsed = rail.classList.toggle('w-14');
+      rail.classList.toggle('w-52', !collapsed);
+      rail.querySelectorAll('.nav-label, .nav-group-hdr').forEach(el => { el.hidden = collapsed; });
+    });
+
+    document.getElementById('item-switcher').addEventListener('change', (e) => renderItem(e.target.value));
+    renderItem('ASM-4021');
+  </script>
+
+
+</body></html>
