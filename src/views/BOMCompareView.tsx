@@ -42,6 +42,8 @@ export const BOMCompareView: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-light-background">
       <Header
         title="ASM-4021 — BOM Compare &amp; Revision Copy"
+        subtitle="COREPLM"
+        breadcrumb={['Engineering', 'BOM Compare', 'ASM-4021']}
         onSearch={() => {}}
       />
 

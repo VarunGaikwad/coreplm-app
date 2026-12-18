@@ -23,7 +23,7 @@ export const CommandStrip: React.FC<CommandStripProps> = ({
   className = '' 
 }) => {
   return (
-    <aside aria-label="Object commands" className={`w-16 shrink-0 bg-surface-container-low border-l border-outline-variant flex flex-col items-center py-gutter-md gap-gutter-sm ${className}`}>
+    <aside aria-label="Object commands" className={`w-16 shrink-0 bg-surface-container-low border-l border-outline-variant flex flex-col items-center py-gutter-sm gap-gutter-xs ${className}`}>
       {items.map((item) => (
         <button
           key={item.label}
@@ -32,17 +32,17 @@ export const CommandStrip: React.FC<CommandStripProps> = ({
           disabled={item.disabled}
           title={item.title}
           className={`
-            w-full flex flex-col items-center justify-center py-2 px-1 rounded-sm transition-colors
-            ${item.disabled ? 'opacity-50 cursor-not-allowed' : ''}
+            w-full flex flex-col items-center justify-center py-1.5 px-1 rounded-sm transition-colors duration-state-change
+            ${item.disabled ? 'opacity-40 cursor-not-allowed' : ''}
             ${item.variant === 'primary' ? 'bg-primary text-on-primary hover:bg-primary-container' : ''}
-            ${item.variant === 'secondary' ? 'bg-secondary-container text-on-secondary-container hover:opacity-90' : ''}
-            ${item.variant === 'danger' ? 'text-on-surface-variant opacity-50 cursor-not-allowed' : ''}
-            ${item.variant === 'ghost' ? 'text-on-surface-variant hover:bg-surface-container' : ''}
-            ${!item.variant ? 'text-on-surface-variant hover:bg-surface-container' : ''}
+            ${item.variant === 'secondary' ? 'bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80' : ''}
+            ${item.variant === 'danger' ? 'text-on-surface-variant opacity-40 cursor-not-allowed' : ''}
+            ${item.variant === 'ghost' ? 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface' : ''}
+            ${!item.variant ? 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface' : ''}
           `}
         >
-          <Icon name={item.icon} size="md" className={item.variant === 'primary' ? 'text-on-primary' : item.variant === 'secondary' ? 'text-on-secondary-container' : ''} />
-          <span className="text-label-sm leading-tight mt-1 font-label">{item.label}</span>
+          <Icon name={item.icon} size="sm" className={item.variant === 'primary' ? 'text-on-primary' : item.variant === 'secondary' ? 'text-on-secondary-container' : ''} />
+          <span className="text-[10px] leading-tight mt-0 font-label">{item.label}</span>
         </button>
       ))}
     </aside>

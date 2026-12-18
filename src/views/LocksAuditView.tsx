@@ -47,6 +47,8 @@ export const LocksAuditView: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-light-background">
       <Header
         title="BOM Checkouts, Optimistic Locks &amp; Lifecycle"
+        subtitle="COREPLM"
+        breadcrumb={['Engineering', 'Locks & Lifecycle']}
         onSearch={() => {}}
       />
 

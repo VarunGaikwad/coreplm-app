@@ -3,7 +3,7 @@ import React from 'react';
 import type { LockRow } from '../../types';
 import { 
   Table, TableHead, TableBody, TableRow, TableHeader, TableCell,
-  Button, StatusBadge 
+  Button, StatusBadge, Badge 
 } from '../ui';
 
 interface LocksAuditProps {
@@ -56,29 +56,29 @@ export const LocksAudit: React.FC<LocksAuditProps> = ({
                 </TableCell>
                 <TableCell className="px-gutter-sm py-gutter-sm border-r border-outline-variant">
                   {row.locked ? (
-                    <span className="px-gutter-xs rounded-sm font-label text-label-sm bg-status-lock-container text-on-status-lock-container">
-                      {row.holder}
-                    </span>
+                    <Badge variant="lock">{row.holder}</Badge>
                   ) : (
                     <span className="font-body text-body-sm">{row.holder}</span>
                   )}
                 </TableCell>
                 <TableCell className="px-gutter-sm py-gutter-sm">
-                  {row.locked && row.own ? (
-                    <Button 
-                      variant="primary" 
-                      size="sm" 
-                      onClick={() => onCheckIn(index)}
-                    >
-                      Check In
-                    </Button>
-                  ) : row.locked && !row.own ? (
-                    <span className="font-label text-label-sm text-on-surface-variant" title="No force-unlock endpoint available">
-                      Locked by Owner
-                    </span>
-                  ) : (
-                    <span className="font-body text-body-sm text-on-surface-variant">—</span>
-                  )}
+                  <div className="flex items-center gap-gutter-xs">
+                    {row.locked && row.own ? (
+                      <Button 
+                        variant="primary" 
+                        size="sm" 
+                        onClick={() => onCheckIn(index)}
+                      >
+                        Check In
+                      </Button>
+                    ) : row.locked && !row.own ? (
+                      <span className="font-label text-label-sm text-on-surface-variant" title="No force-unlock endpoint available">
+                        Locked by Owner
+                      </span>
+                    ) : (
+                      <span className="font-body text-body-sm text-on-surface-variant">—</span>
+                    )}
+                  </div>
                 </TableCell>
               </TableRow>
             ))}

@@ -147,7 +147,7 @@ export const ItemDetailView: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-background">
-      <Header title="Item Detail" searchPlaceholder="Search Item ID or part..." />
+      <Header title="Item Detail" subtitle="COREPLM" breadcrumb={['Lifecycle & Objects', itemId]} searchPlaceholder="Search Item ID or part..." />
 
       <div className="flex-1 flex min-h-0">
         <IconRail

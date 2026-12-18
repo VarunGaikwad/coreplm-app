@@ -50,6 +50,7 @@ interface TableRowProps {
   className?: string;
   onClick?: () => void;
   selected?: boolean;
+  zebra?: boolean;
 }
 
 export const TableRow: React.FC<TableRowProps> = ({ 
@@ -57,11 +58,14 @@ export const TableRow: React.FC<TableRowProps> = ({
   className = '',
   onClick,
   selected = false,
+  zebra = false,
 }) => (
   <tr 
     className={`
       ${onClick ? 'cursor-pointer' : ''}
-      ${selected ? 'bg-light-secondary-container/50' : 'hover:bg-light-surface-container-low'}
+      ${selected ? 'bg-light-secondary-container/50' : ''}
+      ${zebra ? 'bg-light-surface-container-low/50' : ''}
+      ${onClick && !selected ? 'hover:bg-light-surface-container-low' : ''}
       transition-colors duration-state-change
       ${className}
     `}
@@ -93,7 +97,7 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
     onClick={onClick}
     className={`
       px-gutter-md py-1.5 font-label text-label-sm text-light-on-surface-variant
-      border-r border-light-outline-variant
+      border-b border-light-outline-variant bg-light-surface-container
       ${align === 'center' ? 'text-center' : align === 'right' ? 'text-right' : ''}
       ${width ? `w-[${width}]` : ''}
       ${onClick ? 'cursor-pointer select-none hover:bg-light-surface-container-high' : ''}
@@ -122,7 +126,7 @@ export const TableCell: React.FC<TableCellProps> = ({
 }) => (
   <td 
     className={`
-      px-gutter-sm py-1.5 border-r border-light-outline-variant
+      px-gutter-sm py-1.5 border-b border-light-outline-variant
       ${align === 'center' ? 'text-center' : align === 'right' ? 'text-right' : ''}
       ${width ? `w-[${width}]` : ''}
       ${noWrap ? 'whitespace-nowrap' : ''}

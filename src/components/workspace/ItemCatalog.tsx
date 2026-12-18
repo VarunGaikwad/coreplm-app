@@ -72,7 +72,8 @@ export const ItemCatalog: React.FC<ItemCatalogProps> = ({
               type="button"
               onClick={() => onFilterChange(f)}
               className={`
-                px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm transition-colors duration-state-change
+                px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm transition-colors duration-state-change
+                min-w-[72px] text-center
                 ${filter === f 
                   ? 'bg-secondary text-on-secondary' 
                   : 'bg-surface border border-outline-variant text-on-surface hover:bg-surface-container'
@@ -83,7 +84,7 @@ export const ItemCatalog: React.FC<ItemCatalogProps> = ({
             </button>
           ))}
         </div>
-        <Button icon="add" onClick={onCreate} variant="primary">
+        <Button icon="add" onClick={onCreate} variant="primary" size="sm">
           Create Item
         </Button>
       </div>
@@ -96,7 +97,7 @@ export const ItemCatalog: React.FC<ItemCatalogProps> = ({
           onChange={(e) => onSearchChange(e.target.value)}
           icon="search"
           iconPosition="left"
-          className="max-w-xs"
+          className="w-full max-w-md"
         />
       </div>
 
@@ -105,12 +106,12 @@ export const ItemCatalog: React.FC<ItemCatalogProps> = ({
         <Table>
           <TableHead>
             <TableRow>
-              <TableHeader scope="col" className="border-r border-outline-variant">Item ID</TableHeader>
+              <TableHeader scope="col" className="border-r border-outline-variant w-[150px]">Item ID</TableHeader>
               <TableHeader scope="col" className="border-r border-outline-variant">Item Name</TableHeader>
               <TableHeader scope="col" width="96px" className="border-r border-outline-variant">Type</TableHeader>
               <TableHeader scope="col" width="80px" className="border-r border-outline-variant">Rev</TableHeader>
               <TableHeader scope="col" width="112px" className="border-r border-outline-variant">Status</TableHeader>
-              <TableHeader scope="col" width="112px">Lock / Ver</TableHeader>
+              <TableHeader scope="col" width="112px" className="text-right">Lock / Ver</TableHeader>
               <TableHeader scope="col" width="80px" className="text-center">Actions</TableHeader>
             </TableRow>
           </TableHead>
@@ -123,6 +124,7 @@ export const ItemCatalog: React.FC<ItemCatalogProps> = ({
                   key={item.id}
                   selected={isSelected}
                   onClick={() => handleRowClick(item.id)}
+                  zebra
                 >
                   <TableCell className="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary border-r border-outline-variant">
                     <span className="inline-flex items-center gap-gutter-xs">
@@ -133,7 +135,7 @@ export const ItemCatalog: React.FC<ItemCatalogProps> = ({
                   <TableCell className="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface border-r border-outline-variant">
                     {item.name}
                   </TableCell>
-                  <TableCell className="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-variant border-r border-outline-variant">
+                  <TableCell className="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-variant border-r border-outline-variant flex items-center">
                     {item.type}
                   </TableCell>
                   <TableCell className="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface border-r border-outline-variant">
@@ -142,7 +144,7 @@ export const ItemCatalog: React.FC<ItemCatalogProps> = ({
                   <TableCell className="px-gutter-sm py-gutter-sm border-r border-outline-variant">
                     <StatusBadge status={item.status} />
                   </TableCell>
-                  <TableCell className="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+                  <TableCell className="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant text-right tabular-nums">
                     {item.ver}
                   </TableCell>
                   <TableCell className="px-gutter-sm py-gutter-sm text-center">

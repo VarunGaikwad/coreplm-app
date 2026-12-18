@@ -101,6 +101,10 @@
   --radius-lg: 4px;
   --radius-full: 9999px;
 
+  /* Focus ring */
+  --ring-width: 2px;
+  --ring-color: var(--color-primary);
+
   /* Spacing */
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
@@ -320,8 +324,64 @@ body {
 /* Focus visible styles */
 :focus-visible {
   outline: none;
-  ring: 2px;
-  ring-color: var(--color-primary);
+  box-shadow: 0 0 0 var(--ring-width) var(--ring-color);
+}
+
+/* Custom utilities */
+@utility rounded-xs {
+  border-radius: var(--radius-sm);
+}
+
+@utility rounded-sm {
+  border-radius: var(--radius-sm);
+}
+
+@utility rounded-default {
+  border-radius: var(--radius-DEFAULT);
+}
+
+@utility rounded-md {
+  border-radius: var(--radius-md);
+}
+
+@utility rounded-lg {
+  border-radius: var(--radius-lg);
+}
+
+@utility ring-focus {
+  box-shadow: 0 0 0 var(--ring-width) var(--ring-color);
+}
+
+@utility duration-state-change {
+  transition-duration: 100ms;
+  transition-timing-function: ease-out;
+}
+
+@utility duration-surface-enter {
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@utility duration-surface-exit {
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Table utilities */
+@utility table-header-cell {
+  @apply px-gutter-md py-1.5 font-label text-label-sm text-light-on-surface-variant border-b border-light-outline-variant bg-light-surface-container;
+}
+
+@utility table-cell {
+  @apply px-gutter-sm py-1.5 border-b border-light-outline-variant text-light-on-surface;
+}
+
+@utility table-row-hover {
+  @apply hover:bg-light-surface-container-low transition-colors duration-state-change;
+}
+
+@utility table-row-selected {
+  @apply bg-light-secondary-container/50;
 }
 
 /* Hide scrollbar utility */

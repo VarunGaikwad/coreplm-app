@@ -20,6 +20,7 @@ interface BOMTreeProps {
   onCollapseAll: () => void;
   lockVer?: number;
   onCheckoutToggle?: () => void;
+  onAddLine?: () => void;
 }
 
 const statusColors: Record<LifecycleStatus, string> = {
@@ -41,6 +42,7 @@ export const BOMTree: React.FC<BOMTreeProps> = ({
   onCollapseAll,
   lockVer = 14,
   onCheckoutToggle,
+  onAddLine,
 }) => {
   const visibleRows = useMemo(
     () => getVisibleRows(rows, searchQuery),
@@ -75,7 +77,8 @@ export const BOMTree: React.FC<BOMTreeProps> = ({
             variant="primary"
             size="sm"
             icon="add"
-            onClick={() => {}}
+            onClick={onAddLine}
+            disabled={!onAddLine}
           >
             Add Line
           </Button>
@@ -104,7 +107,7 @@ export const BOMTree: React.FC<BOMTreeProps> = ({
             Collapse
           </Button>
         </div>
-        <span id="tc-lock-hint" className="font-mono text-mono-sm text-on-status-lock-container bg-status-lock-container px-gutter-sm py-0.5 rounded-sm" data-design-text-token="mono-sm">
+        <span id="tc-lock-hint" className="font-mono text-mono-sm text-on-status-lock-container bg-status-lock-container px-gutter-sm py-0.5 rounded-sm shrink-0" data-design-text-token="mono-sm">
           {checkedOut ? `Checked Out · v${lockVer}` : `Read-Only · v${lockVer}`}
         </span>
       </div>
@@ -137,7 +140,7 @@ export const BOMTree: React.FC<BOMTreeProps> = ({
           <TableBody>
             {visibleRows.map(row => {
               const isSelected = row.id === selectedRowId;
-              const pad = row.level === 0 ? '' : row.level === 1 ? 'pl-5' : 'pl-10';
+              const pad = row.level > 0 ? `pl-${row.level * 4}` : '';
               const toggleIcon = row.expanded ? 'arrow_drop_down' : 'arrow_right';
 
               return (
@@ -182,10 +185,10 @@ export const BOMTree: React.FC<BOMTreeProps> = ({
                         value={row.qty}
                         onChange={(e) => handleQtyChange(e, row.id)}
                         aria-label={`Qty ${row.partId}`}
-                        className="w-16 text-right px-gutter-xs py-0 rounded-sm border border-light-outline-variant font-mono text-mono-sm tabular-nums"
+                        className="w-20 text-right px-gutter-xs py-0.5 rounded-sm border border-light-outline-variant font-mono text-mono-sm tabular-nums bg-light-surface"
                       />
                     ) : (
-                      <span className="font-mono text-mono-sm tabular-nums">{row.qty}</span>
+                      <span className="w-20 inline-block text-right font-mono text-mono-sm tabular-nums">{row.qty}</span>
                     )}
                   </TableCell>
                   <TableCell className="px-gutter-sm py-1.5 font-mono text-mono-sm text-light-on-surface border-r border-light-outline-variant">

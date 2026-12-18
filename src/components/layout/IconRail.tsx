@@ -32,7 +32,7 @@ export const IconRail: React.FC<IconRailProps> = ({
     <aside
       id="left-nav-rail"
       aria-label="Workspace navigation"
-      className="w-[68px] shrink-0 bg-sidebar-dark text-on-sidebar-dark border-r border-white/10 flex flex-col justify-between py-2 select-none"
+      className="w-[68px] shrink-0 bg-sidebar-dark text-on-sidebar-dark border-r border-white/10 flex flex-col justify-between py-1 select-none"
     >
       <nav className="flex flex-col gap-0.5 px-1">
         {items.map((item) => {
@@ -42,19 +42,19 @@ export const IconRail: React.FC<IconRailProps> = ({
               key={item.label}
               type="button"
               onClick={() => handleNavClick(item.view)}
-              className={`flex flex-col items-center justify-center py-2 px-1 rounded-sm transition-colors relative ${
+              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-sm transition-colors relative ${
                 isActive
                   ? 'bg-tc-tile-hover border-l-2 border-white text-on-sidebar-dark'
-                  : 'text-white/80 hover:bg-tc-tile-hover hover:text-white'
+                  : 'text-white/70 hover:bg-tc-tile-hover hover:text-white'
               }`}
               aria-current={isActive ? 'page' : undefined}
             >
-              <span className="material-symbols-outlined text-[22px]" aria-hidden="true">{item.icon}</span>
-              <span className={`text-label-sm leading-tight mt-1 ${isActive ? 'font-medium' : ''}`} data-design-text-token="label-sm">
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">{item.icon}</span>
+              <span className={`text-label-sm leading-tight mt-0.5 ${isActive ? 'font-medium' : ''}`} data-design-text-token="label-sm">
                 {item.label}
               </span>
               {item.badge && (
-                <span className="absolute top-1.5 right-2.5 px-1 min-w-4 h-4 rounded-full bg-light-secondary text-white text-[9px] font-bold flex items-center justify-center">
+                <span className="absolute top-0.5 right-0.5 px-1 min-w-[16px] h-[16px] rounded-full bg-light-secondary text-white text-[10px] font-bold flex items-center justify-center">
                   {item.badge}
                 </span>
               )}
@@ -71,15 +71,15 @@ export const IconRail: React.FC<IconRailProps> = ({
               key={item.label}
               type="button"
               onClick={() => handleNavClick(item.view)}
-              className={`w-full flex flex-col items-center justify-center py-1.5 px-1 rounded-sm transition-colors ${
+              className={`w-full flex flex-col items-center justify-center py-1 px-1 rounded-sm transition-colors ${
                 isActive
                   ? 'bg-tc-tile-hover border-l-2 border-white text-on-sidebar-dark'
-                  : 'text-white/80 hover:bg-tc-tile-hover hover:text-white'
+                  : 'text-white/70 hover:bg-tc-tile-hover hover:text-white'
               }`}
               aria-current={isActive ? 'page' : undefined}
             >
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">{item.icon}</span>
-              <span className="text-label-sm leading-tight mt-0.5" data-design-text-token="label-sm">
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">{item.icon}</span>
+              <span className="text-label-sm leading-tight mt-0" data-design-text-token="label-sm">
                 {item.label}
               </span>
             </button>

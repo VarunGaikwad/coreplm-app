@@ -225,6 +225,8 @@ export const BOMWorkspace: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-light-background">
       <Header
         title="ASM-4021 — Planetary Gearbox Assembly"
+        subtitle="COREPLM"
+        breadcrumb={['Engineering', 'BOM Workspace', 'ASM-4021']}
         onSearch={setSearchQuery}
       />
 

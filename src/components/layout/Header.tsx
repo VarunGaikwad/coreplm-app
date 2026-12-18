@@ -3,12 +3,16 @@ import React from 'react';
 
 interface HeaderProps {
   title: string;
+  subtitle?: string;
+  breadcrumb?: string[];
   onSearch?: (value: string) => void;
   searchPlaceholder?: string;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   title,
+  subtitle,
+  breadcrumb = ['Engineering', title],
   onSearch,
   searchPlaceholder = 'Filter BOM part ID or name...',
 }) => {
@@ -20,11 +24,19 @@ export const Header: React.FC<HeaderProps> = ({
         </span>
         <span className="text-white/40 text-body-sm">/</span>
         <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-body-sm text-white/80 truncate">
-          <span>Engineering</span>
-          <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
-          <span>BOM Workspace</span>
-          <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
-          <span className="text-on-sidebar-dark font-mono text-mono-sm">{title.split(' — ')[0] || 'ASM-4021'}</span>
+          {breadcrumb.map((crumb, i) => (
+            <React.Fragment key={crumb}>
+              <span className="truncate">{crumb}</span>
+              {i < breadcrumb.length - 1 && (
+                <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+              )}
+            </React.Fragment>
+          ))}
+          {breadcrumb.length === 0 && (
+            <>
+              <span className="truncate">{title}</span>
+            </>
+          )}
         </nav>
       </div>
 
@@ -35,14 +47,16 @@ export const Header: React.FC<HeaderProps> = ({
             type="search"
             onChange={(e) => onSearch?.(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full h-8 pl-3 pr-8 rounded-sm bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-sm border-0 focus:outline-none focus:ring-2 focus:ring-white/40"
+            className="w-full h-8 pl-3 pr-8 rounded-sm bg-light-surface border border-white/20 text-light-on-surface placeholder:text-light-on-surface-variant/60 font-body text-body-sm focus:border-white/50 focus:ring-2 focus:ring-white/40 focus:outline-none"
             aria-label="Search BOM parts"
           />
           <span className="absolute right-2 text-light-on-surface-variant pointer-events-none" aria-hidden="true">
             <span className="material-symbols-outlined text-[18px]">search</span>
           </span>
         </div>
-        <span className="hidden lg:inline-block pl-2 text-title-md font-bold tracking-widest text-on-sidebar-dark uppercase">COREPLM</span>
+        {subtitle && (
+          <span className="hidden lg:inline-block pl-2 text-title-md font-bold tracking-widest text-on-sidebar-dark uppercase">{subtitle}</span>
+        )}
       </div>
     </header>
   );

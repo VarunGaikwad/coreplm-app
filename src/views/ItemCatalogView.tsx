@@ -103,6 +103,8 @@ export const ItemCatalogView: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-light-background">
       <Header
         title="Engineering Item Catalog"
+        subtitle="COREPLM"
+        breadcrumb={['Engineering', 'Item Catalog']}
         onSearch={handleSearchChange}
       />
 

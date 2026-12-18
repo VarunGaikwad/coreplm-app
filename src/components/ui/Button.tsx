@@ -13,12 +13,12 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses = {
   primary: 'bg-primary text-on-primary hover:bg-primary-container',
-  secondary: 'bg-secondary-container text-on-secondary-container hover:opacity-90',
+  secondary: 'bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80',
   tertiary: 'bg-tertiary text-on-tertiary hover:bg-tertiary-container',
-  ghost: 'bg-transparent hover:bg-surface-container',
+  ghost: 'bg-transparent hover:bg-surface-container hover:text-on-surface',
   danger: 'bg-error text-on-error hover:bg-error-container',
   lock: 'bg-status-lock-container text-on-status-lock-container hover:bg-status-lock-container/80',
-  default: 'bg-transparent text-on-surface hover:bg-surface-container',
+  default: 'bg-transparent text-on-surface hover:bg-surface-container hover:text-on-surface',
 };
 
 const sizeClasses = {
@@ -31,7 +31,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ 
     children, 
     variant = 'primary', 
-    size = 'md', 
+    size = 'sm', 
     icon, 
     iconPosition = 'left',
     fullWidth = false,
@@ -51,7 +51,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ${variantClasses[variant]}
           ${sizeClasses[size]}
           ${fullWidth ? 'w-full' : ''}
-          ${isDisabled ? 'opacity-50 cursor-not-allowed' : ''}
+          ${isDisabled ? 'opacity-40 cursor-not-allowed' : ''}
           ${className}
         `}
         disabled={isDisabled}
@@ -80,7 +80,7 @@ interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> 
 }
 
 const iconButtonVariants = {
-  default: 'text-on-surface hover:bg-surface-container',
+  default: 'text-on-surface hover:bg-surface-container hover:text-on-surface',
   active: 'bg-secondary text-on-secondary',
   ghost: 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface',
   danger: 'text-on-surface-variant hover:bg-status-obsolete-container hover:text-status-obsolete',

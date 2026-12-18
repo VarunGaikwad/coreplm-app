@@ -44,7 +44,7 @@ export const HomeView: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-background">
-      <Header title="CorePLM Home" searchPlaceholder="Search items, BOMs, documents..." />
+      <Header title="CorePLM Home" subtitle="COREPLM" breadcrumb={['Home']} searchPlaceholder="Search items, BOMs, documents..." />
 
       <div className="flex-1 flex min-h-0">
         <IconRail
@@ -86,10 +86,10 @@ export const HomeView: React.FC = () => {
               {statCards.map((card) => (
                 <div
                   key={card.label}
-                  className="rounded-sm border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col"
+                  className="rounded-sm border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col hover:bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change"
                 >
-                  <div className="flex items-center justify-between mb-gutter-sm">
-                    <div className={`w-8 h-8 rounded-sm flex items-center justify-center font-headline text-body-sm ${
+                  <div className="flex items-center justify-between mb-gutter-md">
+                    <div className={`w-8 h-8 rounded-sm flex items-center justify-center font-headline text-body-sm shrink-0 ${
                       card.variant === 'primary' ? 'bg-light-primary text-light-on-primary' :
                       card.variant === 'secondary' ? 'bg-light-secondary-container text-on-secondary-container' :
                       card.variant === 'tertiary' ? 'bg-light-tertiary-container text-on-tertiary-container' :
@@ -98,7 +98,7 @@ export const HomeView: React.FC = () => {
                     }`}>
                       <span className="material-symbols-outlined text-[16px]">{card.icon}</span>
                     </div>
-                    <span className="text-on-surface-variant text-body-sm">{card.sub}</span>
+                    <span className={`text-on-surface-variant text-body-sm ${card.variant === 'primary' ? 'text-light-primary' : ''}`}>{card.sub}</span>
                   </div>
                   <div className="font-headline text-headline-lg text-light-on-surface font-mono tabular-nums">{card.value}</div>
                   <span className="font-label text-label-sm text-light-on-surface-variant mt-gutter-xs">{card.label}</span>
@@ -117,8 +117,8 @@ export const HomeView: React.FC = () => {
                     onClick={() => handleAction(action.view)}
                     className="rounded-sm border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col items-start gap-gutter-xs hover:bg-light-surface-container hover:border-light-primary transition-colors duration-state-change"
                   >
-                    <div className="w-9 h-9 rounded-sm flex items-center justify-center bg-light-surface-container-low text-light-primary">
-                      <span className="material-symbols-outlined text-title-md">{action.icon}</span>
+                    <div className="w-8 h-8 rounded-sm flex items-center justify-center bg-light-surface-container-low text-light-primary shrink-0">
+                      <span className="material-symbols-outlined text-[18px]">{action.icon}</span>
                     </div>
                     <span className="font-label text-label-sm text-light-on-surface">{action.label}</span>
                     <span className="text-body-sm text-light-on-surface-variant">{action.hint}</span>
@@ -140,16 +140,16 @@ export const HomeView: React.FC = () => {
                     className="px-gutter-md py-gutter-sm flex items-center justify-between hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change"
                     onClick={() => navigate('catalog')}
                   >
-                    <div className="flex items-center gap-gutter-sm">
-                      <span className="material-symbols-outlined text-title-md text-light-secondary">
+                    <div className="flex items-center gap-gutter-sm min-w-0">
+                      <span className="material-symbols-outlined text-[16px] text-light-secondary shrink-0">
                         {item.type === 'Assembly' ? 'deployed_code' : item.type === 'Electrical' ? 'electric_bolt' : 'hardware'}
                       </span>
-                      <div className="flex flex-col">
-                        <span className="font-mono text-mono-sm text-light-primary">{item.id}</span>
-                        <span className="font-body text-body-sm text-light-on-surface">{item.name}</span>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-mono text-mono-sm text-light-primary truncate">{item.id}</span>
+                        <span className="font-body text-body-sm text-light-on-surface truncate">{item.name}</span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-gutter-sm">
+                    <div className="flex items-center gap-gutter-sm shrink-0">
                       <StatusBadge status={item.status} />
                       <span className="font-mono text-mono-sm text-light-on-surface-variant">{item.ver}</span>
                     </div>

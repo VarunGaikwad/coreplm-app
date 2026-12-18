@@ -53,18 +53,18 @@ export const BOMCompare: React.FC<BOMCompareProps> = ({
               <option value="diff">Differences Only ({counts.added + counts.changed + counts.removed})</option>
             </select>
           </label>
-          <span className="px-gutter-xs rounded-sm font-label text-label-sm bg-primary-container text-on-primary-container">
+          <span className="px-gutter-xs py-gutter-xs rounded-sm font-label text-label-sm bg-status-released-container text-on-status-released-container">
             +{counts.added} Added
           </span>
-          <span className="px-gutter-xs rounded-sm font-label text-label-sm bg-status-lock-container text-on-status-lock-container">
+          <span className="px-gutter-xs py-gutter-xs rounded-sm font-label text-label-sm bg-status-lock-container text-on-status-lock-container">
             ~{counts.changed} Qty Changed
           </span>
-          <span className="px-gutter-xs rounded-sm font-label text-label-sm bg-status-obsolete-container text-on-status-obsolete-container">
+          <span className="px-gutter-xs py-gutter-xs rounded-sm font-label text-label-sm bg-status-obsolete-container text-on-status-obsolete-container">
             -{counts.removed} Removed
           </span>
         </div>
 
-        <Button icon="content_copy" onClick={onCopyBOM} variant="primary">
+        <Button icon="content_copy" onClick={onCopyBOM} variant="primary" size="sm">
           Copy BOM to New Rev
         </Button>
       </div>
@@ -79,13 +79,13 @@ export const BOMCompare: React.FC<BOMCompareProps> = ({
               <TableHeader scope="col" className="border-r border-outline-variant">Part Number &amp; Name</TableHeader>
               <TableHeader scope="col" width="112px" align="right" className="border-r border-outline-variant">{baselineRev} Qty</TableHeader>
               <TableHeader scope="col" width="112px" align="right" className="border-r border-outline-variant">{targetRev} Qty</TableHeader>
-              <TableHeader scope="col" width="112px">Target Status</TableHeader>
+              <TableHeader scope="col" width="140px">Target Status</TableHeader>
             </TableRow>
           </TableHead>
           <TableBody>
             {filteredRows.map((row, index) => (
-              <TableRow key={index}>
-                <TableCell className="px-gutter-md py-gutter-sm border-r border-outline-variant">
+              <TableRow key={index} zebra>
+                <TableCell className="px-gutter-md py-gutter-sm border-r border-outline-variant text-center">
                   <DiffBadge diff={row.diff} />
                 </TableCell>
                 <TableCell className="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant border-r border-outline-variant tabular-nums" align="center">
